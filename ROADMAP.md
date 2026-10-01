@@ -264,11 +264,13 @@ Def. 11 denies, all through pairs uniting several instances only. An
 injective-instances closure (monotone, not uniform; new control
 `make_closure(..., injective_only=True)`): 619 such cases, none through
 unions alone — 451 through a blank node sent to a name in use, 168 through
-two blank nodes identified. Observation for the paper: the remark credits
-monotonicity for the agreement of *both* kinds of remaining pair; the runs
-separate them — unions lean on monotonicity, identifying instances on
-uniformity (Def. 4(2), used through Lemma 6) — so a monotone base need not
-make Def. 11 agree with the fresh instance. Reference logs unchanged.
+two blank nodes identified. The runs separate the two kinds of remaining
+pair: unions lean on monotonicity, identifying instances on uniformity
+(Def. 4(2), used through Lemma 6), so a monotone base need not make Def. 11
+agree with the fresh instance. The manuscript the check was written against
+credited monotonicity alone; on seeing these results the author changed
+Remark 9 to say the bases are monotone and uniform, which is what the three
+rows show. Reference logs unchanged.
 
 - **Corollary 4 (ontology-relative regimes)** when it is written: add an
   `ontology` parameter to the closure (cl_{R_O}(X) = cl_R(X ∪ O)). By range

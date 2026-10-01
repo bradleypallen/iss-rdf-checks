@@ -2,12 +2,13 @@
 
 Remark 9 of the paper says that Definition 11 (the content of a blank-node
 graph, through ALL its ground instances over N) is correct for the bases of
-the paper because they are monotone: for a regime the single fresh instance
+the paper because they are monotone and uniform: for a regime the single fresh instance
 ν_sk already decides what a blank-node graph implies, and the remaining pairs
 — those built from several instances at once, or from instances that identify
 two blank nodes — agree with it; for a base that is not monotone they need
 not, and Definition 11 can then deny an implication that the fresh instance,
-and Skolemization of the antecedent, would grant.
+and Skolemization of the antecedent, would grant. ("And uniform" entered the
+remark after this check: the third base below is monotone and still disagrees.)
 
 What is computed, from the definitions only (no lemma, no pruning):
   Def 11 verdict   every generating pair of [[G]]+ ⊔ [[H]]- lies in I_B

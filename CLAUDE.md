@@ -33,7 +33,8 @@ the 6 Sept 2026 ROLE version; only conventions and remarks moved. Convention 1
 is now the notation convention (|~_𝓑 the base relation, ⊨_𝓜 content entailment
 in a model, ⊨_𝓑 entailment in every model fit for 𝓑, ⊢_R the regime's own
 entailment) and **Convention 2** is the finite vocabulary fragment N. Remark 9
-is new (Def. 11 is correct for these bases because they are monotone), Remark
+is new (Def. 11 is correct for these bases because they are monotone and
+uniform; "and uniform" was added after `check_remark9.py`), Remark
 10 is the explosion / omission remark that used to be the paragraph after
 Def. 13, and Remark 11 is Skolemization. The tweety example is in Remark 1
 (with `ex:Animal`; the notebooks use `Flier`). There is no Corollary 4 yet.
