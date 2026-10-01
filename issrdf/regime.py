@@ -47,7 +47,7 @@ def inst(t, sub):
     return tuple(sub.get(u, u) for u in t)
 
 
-def make_closure(R, V, instances_over=None, bnode_only=False):
+def make_closure(R, V, instances_over=None, bnode_only=False, injective_only=False):
     """Definition 4 (Entailment regime), the closure.  "The closure cl_R(X) of
     a set X of triples is the least Y ⊆ L^RDF ∪ {⊥} with Y ⊇ X such that c ∈ Y
     whenever ⟨A, c⟩ ∈ R and A ⊆ Y."
@@ -64,7 +64,12 @@ def make_closure(R, V, instances_over=None, bnode_only=False):
                          nodes never fire — the slip of an earlier draft's
                          Corollary 3 (the "instances over N" control);
       bnode_only=True    fire a rule only when X is bound to a blank node —
-                         a regime that violates uniformity (Definition 4(2)).
+                         a regime that violates uniformity (Definition 4(2));
+      injective_only=True  fire a rule instance only when distinct
+                         metavariables are bound to distinct terms — closed
+                         under injective maps ρ but not under maps that
+                         identify two terms, so again not uniform; its base
+                         is still monotone (used by check_remark9.py).
     """
     @lru_cache(maxsize=None)
     def closure(X):
@@ -79,6 +84,8 @@ def make_closure(R, V, instances_over=None, bnode_only=False):
                 for img in itertools.product(U, repeat=len(pv)):
                     sub = dict(zip(pv, img))
                     if bnode_only and 'X' in sub and not is_bnode(sub['X']):
+                        continue
+                    if injective_only and len(set(img)) < len(img):
                         continue
                     if all(inst(t, sub) in X for t in prem):
                         c = BOT if conc == BOT else inst(conc, sub)

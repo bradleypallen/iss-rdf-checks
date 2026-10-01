@@ -252,10 +252,23 @@ from Remark 1; content entailment is written ⊨ and `|~` is kept for the base
 relation. The only log that changed is one label in `results/walkthrough.txt`.
 Two round figures in the paper's "Use of Generative AI" statement differ from
 the logs and are the paper's to fix: "roughly eight million" exhaustive pairs
-(logs: 6,951,600) and "about a thousand" owlrl graphs (logs: 892). Candidate
-new check, not done: the new Remark 9 says that over a nonmonotone base
-Definition 11 can deny an implication the fresh instance would grant; a
-concrete small base exhibiting that would fit beside `check_theorem1.py`.
+(logs: 6,951,600) and "about a thousand" owlrl graphs (logs: 892).
+
+Remark 9 check (30 Sept 2026): `checks/check_remark9.py`, exhaustive, about
+15 s, log `results/remark9.txt`. It compares the Def. 11 verdict with the
+verdict of the fresh instance ν_sk(G) alone over 108,710 (regime, G, H)
+cases in two universes (one and two blank nodes in G), for three bases.
+Closure bases: 0 disagreements, as the remark says. Remark 10's unclosed
+base (uniform, not monotone): 43 cases where the fresh instance grants and
+Def. 11 denies, all through pairs uniting several instances only. An
+injective-instances closure (monotone, not uniform; new control
+`make_closure(..., injective_only=True)`): 619 such cases, none through
+unions alone — 451 through a blank node sent to a name in use, 168 through
+two blank nodes identified. Observation for the paper: the remark credits
+monotonicity for the agreement of *both* kinds of remaining pair; the runs
+separate them — unions lean on monotonicity, identifying instances on
+uniformity (Def. 4(2), used through Lemma 6) — so a monotone base need not
+make Def. 11 agree with the fresh instance. Reference logs unchanged.
 
 - **Corollary 4 (ontology-relative regimes)** when it is written: add an
   `ontology` parameter to the closure (cl_{R_O}(X) = cl_R(X ∪ O)). By range

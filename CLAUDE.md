@@ -99,6 +99,7 @@ table with quoted definitions is `DEFINITIONS.md`.
 | `checks/pruning.py: pos_singletons`, `neg_minimal` | the two prunings (below); outside the package on purpose |
 | `make_closure(R, V, instances_over=U.N)` | **control**: the Cor. 3 slip (breaks uniformity) |
 | `make_closure(R, V, bnode_only=True)` | **control**: a non-uniform regime |
+| `make_closure(R, V, injective_only=True)` | **control**: instances only at injective bindings; monotone but not uniform (`check_remark9.py`) |
 
 Conventions: blank nodes are strings starting with `_`; `BOT = 'BOT'` is ⊥;
 variables in schemas are `'X','Y','Z'`. The universe is an explicit
@@ -133,6 +134,14 @@ that check is the real rule set, not the combinatorics.
 - `check_theorem1.py`: Theorem 1 over every bearer map onto 2 or 3 bearers;
   fit frames are supersets of I_min(𝔅) = 𝕀_C ∪ 𝔅(base), content entailment is
   monotone in the frame, so checking I_min suffices.
+- `check_remark9.py`: Remark 9. The Def. 11 verdict against the verdict of the
+  fresh instance ν_sk(G) alone, exhaustively, for three bases: the closure base
+  (expected and found: never differ), Remark 10's unclosed base (uniform, not
+  monotone: Def. 11 denies through unions of instances only), and an
+  injective-instances closure (monotone, not uniform: Def. 11 denies through
+  instances that identify terms). No pruning, since pruning assumes the
+  monotonicity this check varies. The denying pairs are labelled by their set x
+  of mappings, computed from ∇ = ⊓{⊔x}, not from Lemma 3.
 - `check_lemma1.py`: Def. 3 vs rdflib SPARQL ASK (H's bnodes as variables).
 - `check_owlrl.py`: owlrl materialize + ASK vs semantics; V = list ∪ IRIs of
   owlrl's closure of the empty graph (**required**); owlrl crashes/timeouts are

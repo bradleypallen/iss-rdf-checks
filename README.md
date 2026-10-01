@@ -28,6 +28,8 @@ The controls ask the opposite question: does the check notice when something is 
 
 The Theorem 1 check asks whether the Herbrand model is really enough. It takes a tiny world of eight triples, a random base with no nice properties at all, and every possible way of mapping those triples onto two or three bearers, including all the ways that send different triples to the same bearer. For each mapping it builds the smallest frame fit for the base and asks whether everything the Herbrand model says entails still entails there. It always did.
 
+The Remark 9 check asks what the blank-node clause leans on. The paper interprets a graph with blank nodes through *all* its instances over `N`, and remarks that for its own bases one fresh instance, the Skolem one, already decides the matter. The check computes both verdicts for every pair of small graphs. Over the paper's bases they never differ. Over a base that takes the rules' instances as they stand, without closing under them (so that adding an unrelated premise can lose a conclusion), the full clause sometimes denies what the fresh instance grants, and always through pairs that unite several instances. Over a base that is monotone but whose rules do not survive identifying two terms, it also denies, and there through an instance that sends a blank node to a name already in use or identifies two blank nodes. So each kind of extra pair leans on its own hypothesis: the unions on monotonicity, the identifying instances on uniformity.
+
 The Lemma 1 check asks whether the paper's definition of simple entailment is the standard one, by comparing it with rdflib's SPARQL engine on thousands of ordinary RDF graphs.
 
 The end-to-end check asks whether the paper's operational claim is true with a real tool: that recovery means "materialize, then query". It uses `owlrl`, an off-the-shelf RDFS and OWL 2 RL reasoner, on one side, and the semantics computed from the definitions on the other, on random graphs including ones built to be inconsistent.
@@ -81,6 +83,8 @@ checks/
   check_exhaustive.py        Every pair of graphs up to size 2 or 3 over a fixed universe,
                              for 65 enumerated single-rule regimes + 5 multi-rule regimes.
   check_theorem1.py          Theorem 1 over every bearer map onto 2 or 3 bearers.
+  check_remark9.py           Remark 9: the fresh (Skolem) instance against Definition 11, exhaustively,
+                             over closure bases, an unclosed base and a non-uniform monotone base.
   check_lemma1.py            Definition 3 vs rdflib SPARQL ASK (needs rdflib).
   check_owlrl.py             End to end vs owlrl materialization + ASK (needs rdflib, owlrl).
 tests/                       pytest: hand-built examples against the definitions (tweety, the clash,
@@ -108,6 +112,9 @@ The scripts import `issrdf` from the repository root (each starts with a two-lin
 | Control: non-uniform regime | 1000-case runs | 4–29 mismatches per 1000 (rules yes / semantics no) |
 | Theorem 1, every bearer map onto 2 bearers | 256 maps, 210 cases, 53,760 checks | 0 violations |
 | Theorem 1, every bearer map onto 3 bearers | 6,561 maps, 113 cases, 741,393 checks | 0 violations |
+| Remark 9, closure bases: fresh instance vs Def. 11, exhaustive | 70 regimes × 1,369 pairs + 28 regimes × 460 pairs = 108,710 | 0 disagreements |
+| Remark 9, unclosed base (Remark 10's: uniform, not monotone) | the same 108,710 | 43 cases where the fresh instance grants and Def. 11 denies, every one through pairs uniting several instances only |
+| Remark 9, injective-instances base (monotone, not uniform) | the same 108,710 | 619 such cases, none through unions alone: a blank node sent to a name in use (451), two blank nodes identified (168) |
 | Lemma 1 / Def. 3 vs rdflib SPARQL | 3,000 standard-graph pairs | 0 mismatches |
 | End to end vs owlrl, RDFS | 300 cases | 0 mismatches |
 | End to end vs owlrl, OWL 2 RL (with clash templates) | 3 seeds, 592 cases, 197 inconsistent | 0 mismatches; 8 cases skipped where owlrl itself crashed or exceeded 30 s |
@@ -129,6 +136,7 @@ python3 check_recovery_2bn_fast.py 1   # ~1 min
 python3 check_exhaustive.py all        # ~1 min, graphs ≤ 2
 python3 check_exhaustive.py multi 3    # ~7 min, graphs ≤ 3
 python3 check_theorem1.py 1 2          # seconds;  "1 3" takes ~1 min
+python3 check_remark9.py all           # ~15 s
 pip install -r requirements.txt     # rdflib, owlrl (pinned)
 python3 check_lemma1.py 1              # ~6 s
 python3 check_owlrl.py 1 rdfs 300      # ~20 s

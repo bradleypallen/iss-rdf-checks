@@ -32,6 +32,14 @@ def test_theorem1_two_bearers(log):
     log(f"check_theorem1 seed 1, 2 bearers: {st}")
 
 
+def test_remark9_quick(log):
+    import check_remark9
+    d = check_remark9.run('all', quick=True)
+    assert d[('closure', 'one blank node')] == 0 and d[('closure', 'two blank nodes')] == 0
+    assert d[('unclosed', 'one blank node')] > 0 and d[('injective', 'two blank nodes')] > 0
+    log(f"check_remark9 quick: {dict((b + ', ' + u, v) for (b, u), v in d.items())}")
+
+
 def test_lemma1_vs_rdflib(log):
     pytest.importorskip('rdflib')
     import check_lemma1

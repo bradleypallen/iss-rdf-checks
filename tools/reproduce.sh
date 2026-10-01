@@ -4,8 +4,8 @@
 #     python3 tools/compare_logs.py <outdir>
 #
 # Usage:  tools/reproduce.sh <outdir> [quick|stdlib|owl|all]
-#   quick  : everything under ~2 min each (run_*, fast_*, exhaustive_2, theorem1
-#            2-bearer rows, run2bn_*, lemma1)                       [default]
+#   quick  : everything under ~2 min each (run_*, fast_*, exhaustive_2, remark9,
+#            theorem1 2-bearer rows, run2bn_*, lemma1)                       [default]
 #   full   : quick plus exhaustive_3_multi and the theorem1 3-bearer row
 #   owl    : the three check_owlrl.py OWL runs (~7 min each) and the RDFS run. Run these on an
 #            otherwise idle machine: the 30 s per-case timeout is wall-clock,
@@ -28,6 +28,7 @@ if [ "$MODE" != owl ]; then
   for s in 1 2 3 4; do run fast_$s.txt check_recovery_2bn_fast.py $s; done
   for s in 4 9; do run run2bn_$s.txt check_recovery_2bn.py $s; done
   run exhaustive_2.txt check_exhaustive.py all
+  run remark9.txt check_remark9.py all
   run lemma1.txt check_lemma1.py 1
   if [ "$MODE" = full ] || [ "$MODE" = all ]; then
     run exhaustive_3_multi.txt check_exhaustive.py multi 3

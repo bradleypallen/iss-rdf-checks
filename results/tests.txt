@@ -9,6 +9,7 @@ test_nabla_of_two_singleton_roles: nabla of two singleton roles is the three-pai
 test_nonuniform_regime: non-uniform regime: rules True / semantics False; uniform version agrees
 test_owlrl_rdfs_small: check_owlrl seed 1 rdfs, 20 cases: {'cases': 20, 'entail': 14, 'inconsistent': 0, 'bnG': 11, 'bnH': 11, 'mismatch': 0}
 test_recovery_100_cases: check_recovery seed 1, 100 cases: {'cases': 100, 'entail': 44, 'inconsistent': 26, 'bn_G': 77, 'bn_H': 77, 'mismatch_thm2': 0, 'mismatch_prop2': 0, 'overN_cases': 77, 'overN_mismatch': 1, 'nonunif_cases': 77, 'nonunif_mismatch': 0}
+test_remark9_quick: check_remark9 quick: {'closure, one blank node': 0, 'unclosed, one blank node': 3, 'injective, one blank node': 23, 'closure, two blank nodes': 0, 'unclosed, two blank nodes': 4, 'injective, two blank nodes': 35}
 test_theorem1_two_bearers: check_theorem1 seed 1, 2 bearers: {'herb_yes': 113, 'checked': 28928, 'violations': 0}
 test_tweety_entails: tweety entails Flier, ground and blank-node H: both sides True
-summary: 13 test lines, exit status 0
+summary: 14 test lines, exit status 0

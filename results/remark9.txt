@@ -1,0 +1,15 @@
+closure base, one blank node: regimes 70, cases 95830 (85470 with blank nodes in G), fresh grants 22720, Def 11 grants 22720, fresh grants / Def 11 denies 0, 3s
+unclosed base, one blank node: regimes 70, cases 95830 (85470 with blank nodes in G), fresh grants 19337, Def 11 grants 19330, fresh grants / Def 11 denies 7, 6s
+    denied by: several instances at once 7; identifies two blank nodes 0; blank node to a name in use 0; another fresh instance 0; several instances at once ONLY 7
+    smallest example: regime single[9], G=[('a', 'p', '_x')], H=[('a', 'p', 'a')], denied by ['several instances at once']
+injective base, one blank node: regimes 70, cases 95830 (85470 with blank nodes in G), fresh grants 21402, Def 11 grants 20951, fresh grants / Def 11 denies 451, 3s
+    denied by: several instances at once 0; identifies two blank nodes 0; blank node to a name in use 451; another fresh instance 0; several instances at once ONLY 0
+    smallest example: regime single[0], G=[('a', 'p', '_x')], H=[('a', 'q', 'a')], denied by ['blank node to a name in use']
+closure base, two blank nodes: regimes 28, cases 12880 (12320 with blank nodes in G), fresh grants 9704, Def 11 grants 9704, fresh grants / Def 11 denies 0, 0s
+unclosed base, two blank nodes: regimes 28, cases 12880 (12320 with blank nodes in G), fresh grants 8128, Def 11 grants 8092, fresh grants / Def 11 denies 36, 0s
+    denied by: several instances at once 36; identifies two blank nodes 0; blank node to a name in use 0; another fresh instance 0; several instances at once ONLY 36
+    smallest example: regime single[1], G=[('p', 'p', '_x')], H=[('p', 'p', 'p')], denied by ['several instances at once']
+injective base, two blank nodes: regimes 28, cases 12880 (12320 with blank nodes in G), fresh grants 9632, Def 11 grants 9464, fresh grants / Def 11 denies 168, 1s
+    denied by: several instances at once 168; identifies two blank nodes 168; blank node to a name in use 0; another fresh instance 0; several instances at once ONLY 0
+    smallest example: regime single[0], G=[('_x', 'p', '_y')], H=[('_z', 'p', 'p')], denied by ['identifies two blank nodes', 'several instances at once']
+TOTAL fresh grants / Def 11 denies: closure one blank node 0, unclosed one blank node 7, injective one blank node 451, closure two blank nodes 0, unclosed two blank nodes 36, injective two blank nodes 168

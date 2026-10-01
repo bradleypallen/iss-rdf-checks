@@ -44,4 +44,6 @@ and the random generators in `checks/generate.py` (read `INDIV`, `V`) take a
 |---|---|---|
 | Instances over N only | `make_closure(R, V, instances_over=U.N)` | the closure of Def. 4 (the slip of an earlier draft's Corollary 3) |
 | Non-uniform regime | `make_closure(R, V, bnode_only=True)` | uniformity, Def. 4(2) |
+| Injective instances only | `make_closure(R, V, injective_only=True)` | uniformity under maps that identify two terms; the base stays monotone (`check_remark9.py`) |
+| Unclosed base | `check_remark9.py::good_unclosed` | monotonicity: Remark 10's base of rule instances taken as pairs without closing |
 | Undersized V | `check_owlrl.py` with V the hand list only | admissibility, Def. 12, and V ⊆ N in Def. 13 |
