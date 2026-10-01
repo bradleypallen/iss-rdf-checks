@@ -8,7 +8,7 @@ non-injective). For each 𝔅 the fit frames are exactly the supersets of
 and content entailment is monotone in the frame, so checking at I_min(𝔅)
 checks every fit model with that bearer map.
 
-Theorem 1 claims: G |~ H in the Herbrand model  iff  G |~ H in every fit model.
+Theorem 1 claims: G ⊨ H in the Herbrand model  iff  G ⊨ H in every fit model.
   'only if' (Herbrand ⇒ every fit model): tested for every 𝔅.
   'if'      (every fit model ⇒ Herbrand): Herbrand is itself fit (identity 𝔅),
             so it is the identity map's row of the same test.

@@ -1,7 +1,7 @@
 """issrdf — the definitions of *Implication-Space Semantics for RDF*, as code.
 
 Module ↔ paper:
-  universe.py   Convention 1, Definition 12      the finite fragment N and admissibility
+  universe.py   Convention 2, Definition 12      the finite fragment N and admissibility
   regime.py     Definitions 1–4                  triples, graphs, simple entailment, regimes, cl_R
   roles.py      Definition 6 (Hlobil 2026 Def. 10) adjunction, symjunction, power-symjunction, roles
   content.py    Definitions 9–11                 contents of ground and blank-node graphs

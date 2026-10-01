@@ -26,7 +26,17 @@ independent. In particular:
 
 If a refactor makes a check faster by making it less independent, it is wrong.
 
-## What the paper proves (numbering of the 6 Sept 2026 ROLE version)
+## What the paper proves (numbering of the late-September 2026 manuscript)
+
+Definitions, lemmas, propositions, theorems and corollaries are numbered as in
+the 6 Sept 2026 ROLE version; only conventions and remarks moved. Convention 1
+is now the notation convention (|~_𝓑 the base relation, ⊨_𝓜 content entailment
+in a model, ⊨_𝓑 entailment in every model fit for 𝓑, ⊢_R the regime's own
+entailment) and **Convention 2** is the finite vocabulary fragment N. Remark 9
+is new (Def. 11 is correct for these bases because they are monotone), Remark
+10 is the explosion / omission remark that used to be the paragraph after
+Def. 13, and Remark 11 is Skolemization. The tweety example is in Remark 1
+(with `ex:Animal`; the notebooks use `Flier`). There is no Corollary 4 yet.
 
 - **Def. 3** simple entailment: G simply entails H iff some instance mapping
   μ : bnodes(H) → I ∪ B ∪ L has μ(H) ⊆ G. (Generalized RDF: any term in any
@@ -56,9 +66,9 @@ If a refactor makes a check faster by making it less independent, it is wrong.
   (ground triples over N).
 - **Def. 14** frame 𝕀_R = 𝕀_C ∪ {⟨𝔅Γ, 𝔅Δ⟩ : Γ ⊨_{𝓑_R} Δ}, 𝕀_C = overlapping
   pairs. Herbrand model: 𝔅 = identity on triples.
-- **Theorem 1** (Recovery): G ⊨^{b_𝓑} H in every fit model iff G ⊨ H in the
+- **Theorem 1** (Recovery): G ⊨_𝓑 H (every fit model) iff G ⊨ H in the
   Herbrand model over 𝓑. (Any base, no monotonicity/Cut assumed.)
-- **Lemma 7 / Theorem 2** (Closure regimes): G ⊨^{b_R} H iff G R-entails H.
+- **Lemma 7 / Theorem 2** (Closure regimes): G ⊨_{𝓑_R} H iff G ⊢_R H (G R-entails H).
 - **Proposition 2** (Incoherence recovery): ⟦G⟧ ⊨ ∅ iff G is R-inconsistent.
 - **Cor. 1–3**: simple entailment, RDFS (consistent graphs), OWL 2 RL/RDF incl.
   false-concluding rules. **Cor. 4 (planned)**: ontology-relative regimes,
@@ -71,7 +81,7 @@ table with quoted definitions is `DEFINITIONS.md`.
 
 | Module / function | Implements |
 |---|---|
-| `issrdf.universe.Universe` | Convention 1: `V`, `INDIV`, `SPARE`, `BN_G`, `BN_H`; `N = INDIV + V + SPARE` |
+| `issrdf.universe.Universe` | Convention 2: `V`, `INDIV`, `SPARE`, `BN_G`, `BN_H`; `N = INDIV + V + SPARE` |
 | `Universe.admissible(G, H)` | Def. 12 (a method, not a constructor assertion: Theorem 1 does not assume it) |
 | `issrdf.regime.make_closure(R, V)` → `closure(X)` | cl_R (Def. 4); instances over terms(X) ∪ V |
 | `regime.simply_entails(X, H)` | Def. 3 |
@@ -131,7 +141,8 @@ that check is the real rule set, not the combinatorics.
 ## Results as reported (do not silently change the configurations)
 
 See README table. If a configuration changes, rerun and update the table and
-`results/` together; the paper's ledger quotes these numbers.
+`results/` together; the paper's "Use of Generative AI" statement quotes these
+numbers in round figures, and the README table is the statement of record.
 
 ## Style
 

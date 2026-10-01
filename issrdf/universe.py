@@ -1,4 +1,4 @@
-"""Convention 1 and Definition 12: the finite vocabulary fragment N over which
+"""Convention 2 and Definition 12: the finite vocabulary fragment N over which
 the frame is built, and admissibility of N for a pair of graphs and a regime.
 
 Conventions of the code base: blank nodes are strings starting with '_';
@@ -11,7 +11,7 @@ from .regime import bnodes, names
 
 @dataclass(frozen=True)
 class Universe:
-    """Convention 1 (Finite vocabulary fragment).  "Fix a finite N ⊆ I ∪ L,
+    """Convention 2 (Finite vocabulary fragment).  "Fix a finite N ⊆ I ∪ L,
     the vocabulary fragment over which the frame is built. ... N constrains
     only what the frame, its lexicon, and its models range over."
 

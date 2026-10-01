@@ -52,7 +52,7 @@ Goal: the code ↔ definition map is visible in the file tree.
 
 ```
 issrdf/
-  universe.py  Convention 1 / Def. 12: V, INDIV, SPARE, N, BN_G, BN_H as an
+  universe.py  Convention 2 / Def. 12: V, INDIV, SPARE, N, BN_G, BN_H as an
                explicit Universe object, with an `admissible(G, H)` check
   regime.py    Defs 3–4: closure, simply_entails, r_entails, r_inconsistent
   roles.py     Def. 6 / Hlobil Def. 10: adj, adj_many, symj, nabla, pos_role, neg_role
@@ -108,7 +108,7 @@ Goal: a first-time reader watches a single case happen on both sides.
   {`tweety`, `Bird`, `Flier`}, one spare IRI `s`; so `N` has 7 names.
 - Regime: rdfs9 `{(X, type, Y), (Y, subClassOf, Z)} → (X, type, Z)` plus the
   clash rule cax-dw `{(X, type, Y), (X, type, Z), (Y, disjointWith, Z)} → ⊥`,
-  named as in the paper (question 2 and Remark 6).
+  named as in the paper (Remark 1 and Remark 6).
 - Case A (ground): G = {(tweety, type, Bird), (Bird, subClassOf, Flier)},
   H = {(tweety, type, Flier)}.
 - Case B (blank node in H): H = {(_:y, type, Flier)} — print the 7 instance
@@ -118,7 +118,7 @@ Goal: a first-time reader watches a single case happen on both sides.
 - Case C (blank node in G): G = {(_:x, type, Bird), (Bird, subClassOf, Flier)}
   — print the 7 instances ν(G) and the 127 generating pairs of ⟦G⟧⁺. Run it
   against both H's: the ground H of case A, where the verdict is *no* and the
-  Skolem instance ν_sk(_:x) = s (Lemma 5, Remark 9) is the failing witness,
+  Skolem instance ν_sk(_:x) = s (Lemma 5, Remark 11) is the failing witness,
   the pair being the one Lemma 7's only-if direction constructs; and the
   blank-node H of case B, where the verdict is *yes*.
 - Case D (incoherent): add (Bird, disjointWith, Flier); show ⊥ appearing in
@@ -241,6 +241,21 @@ notebook and test logs named), what is not checked, reproducing, license.
 All relative links verified to exist.
 
 ## 7. Track the paper
+
+Sync of 30 Sept 2026 (new manuscript version, `manuscript (3).tex`): every
+definition and every statement the code computes is mathematically unchanged
+from the 6 Sept version, so nothing was rerun. What moved is numbering and
+notation, and the repository now follows it: the finite vocabulary fragment is
+Convention 2 (Convention 1 is the new notation convention); explosion /
+omission is Remark 10 and Skolemization Remark 11; the tweety example is cited
+from Remark 1; content entailment is written ⊨ and `|~` is kept for the base
+relation. The only log that changed is one label in `results/walkthrough.txt`.
+Two round figures in the paper's "Use of Generative AI" statement differ from
+the logs and are the paper's to fix: "roughly eight million" exhaustive pairs
+(logs: 6,951,600) and "about a thousand" owlrl graphs (logs: 892). Candidate
+new check, not done: the new Remark 9 says that over a nonmonotone base
+Definition 11 can deny an implication the fresh instance would grant; a
+concrete small base exhibiting that would fit beside `check_theorem1.py`.
 
 - **Corollary 4 (ontology-relative regimes)** when it is written: add an
   `ontology` parameter to the closure (cl_{R_O}(X) = cl_R(X ∪ O)). By range

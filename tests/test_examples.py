@@ -14,7 +14,7 @@ H = frozenset({('tweety', 'type', 'Flier')})
 
 
 def both(R, U, G, H):
-    """(semantics, rules) verdicts for G |~ H."""
+    """(semantics, rules) verdicts for G ⊨ H."""
     cl = make_closure(R, U.V)
     return iss_entails(make_good(cl), G, H, U), r_entails(cl, G, H)
 

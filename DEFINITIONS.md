@@ -1,7 +1,7 @@
 # Definitions → code
 
-Every numbered definition of *Implication-Space Semantics for RDF* (6 Sept 2026
-version) and where it is computed. The definition is quoted in the docstring of
+Every numbered definition of *Implication-Space Semantics for RDF* (numbering of the
+late-September 2026 manuscript; see CLAUDE.md) and where it is computed. The definition is quoted in the docstring of
 the function named. Nothing in `issrdf/` uses a lemma of the paper; the two
 places where a lemma or a pruning enters are listed at the end.
 
@@ -18,7 +18,7 @@ places where a lemma or a pruning enters are listed at the end.
 | Def. 9 | Triples as bearers: 𝔅(t) = T⟨⟦s⟧, ⟦p⟧, ⟦o⟧⟩ | Herbrand: 𝔅 is the identity, so a triple is its own bearer (`roles.pos_role` / `neg_role`); `checks/check_theorem1.py::content_pairs` takes an arbitrary bearer map |
 | Def. 10 | Content of a ground graph ⟨⊔ R⁺(t), ∇ R⁻(t)⟩ | `content.ground_content` |
 | Def. 11 | Content of a blank-node graph ⟨∇{⟦μH⟧⁺}, ⊔{⟦μH⟧⁻}⟩, μ : bnodes(H) → N | `content.instances`, `content.content_pos`, `content.content_neg`, `content.content` |
-| Conv. 1 | Finite vocabulary fragment N | `universe.Universe` (`N` = `INDIV + V + SPARE`) |
+| Conv. 2 | Finite vocabulary fragment N | `universe.Universe` (`N` = `INDIV + V + SPARE`) |
 | Def. 12 | N admissible for G, H, R | `universe.Universe.admissible` |
 | Def. 13 | Base; fitness; the base 𝓑_R specified by R: Γ ⊨ Δ iff Γ R-inconsistent or Δ ∩ cl_R(Γ) ≠ ∅ | the second test in `frame.make_good` |
 | Def. 14 | Frame induced by a base, 𝕀_𝓑 = 𝕀_C ∪ {⟨𝔅Γ, 𝔅Δ⟩ : Γ ⊨_𝓑 Δ} | `frame.make_good` (the two tests together) |

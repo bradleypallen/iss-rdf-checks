@@ -16,7 +16,7 @@ In this order, each step assuming the one before:
 4. **[`notebooks/03_owlrl_example.ipynb`](notebooks/03_owlrl_example.ipynb)**: the same example as Turtle files, owlrl on one side and the definitions on the other, verdicts side by side.
 5. **The definitions as code**: [`issrdf/roles.py`](issrdf/roles.py) (adjunction, symjunction, power-symjunction on generating sets) and [`issrdf/content.py`](issrdf/content.py) (contents of ground and blank-node graphs), then the rest of `issrdf/` by way of [`DEFINITIONS.md`](DEFINITIONS.md), which maps every numbered definition to its function.
 6. **The check scripts** in `checks/`, in the order of the layout below.
-7. **The results table**, which is what the paper's ledger quotes.
+7. **The results table**, which is what the paper's closing statement on the checks quotes, in round figures.
 
 The notebooks are committed with their outputs and render on GitHub, so steps 2–4 need nothing installed.
 
@@ -50,7 +50,7 @@ The walkthrough notebook shows each of these being computed on one example; `DEF
 
 ```
 issrdf/                      The paper's definitions as code, one module per group:
-  universe.py                Convention 1, Def. 12 (the fragment N, admissibility)
+  universe.py                Convention 2, Def. 12 (the fragment N, admissibility)
   regime.py                  Defs 1–4 (triples, simple entailment, regimes, cl_R)
   roles.py                   Def. 6 (⊔, ⊓, ∇ on generating sets, R⁺, R⁻)
   content.py                 Defs 9–11 (contents of ground and blank-node graphs)
@@ -86,7 +86,7 @@ checks/
 tests/                       pytest: hand-built examples against the definitions (tweety, the clash,
                              the Cor. 3 counterexample, ∇ shapes, Lemma 2 exhaustively on a tiny
                              frame, N-independence) and quick subsets of every check script.
-results/                     Logs of the runs reported in the paper's ledger, of the notebooks, and
+results/                     Logs of the runs the paper reports, of the notebooks, and
                              of the test suite (tests.txt).
 tools/                       reproduce.sh re-creates every log in results/; compare_logs.py
                              diffs a fresh set against it (timing lines ignored).

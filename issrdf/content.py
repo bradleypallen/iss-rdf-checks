@@ -30,7 +30,7 @@ def mappings(G, U):
 
 def instances(G, U):
     """Definition 11: the ground instances μ(G) "where μ ranges over the
-    mappings bnodes(H) → N (Convention 1), a blank node in any position being
+    mappings bnodes(H) → N (Convention 2), a blank node in any position being
     mapped alike." For ground G the family is the single instance G."""
     return [frozenset(inst(t, m) for t in G) for m in mappings(G, U)]
 

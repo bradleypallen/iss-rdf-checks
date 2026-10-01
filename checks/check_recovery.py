@@ -16,8 +16,8 @@ definitions — see DEFINITIONS.md):
               itself checked numerically below on tiny frames).
 
 What is then compared:
-  * Theorem 2 / Lemma 7 : [[G]] |~ [[H]] in M_R  vs  G R-entails H.
-  * Proposition 2       : [[G]] |~ ∅            vs  G R-inconsistent.
+  * Theorem 2 / Lemma 7 : [[G]] ⊨ [[H]] in M_R   vs  G R-entails H.
+  * Proposition 2       : [[G]] ⊨ ∅             vs  G R-inconsistent.
   * Lemma 2             : ⋃R(F) = RSR(RSR(F)) ⊆ I  iff  F ⊆ I, on random tiny frames.
 
 Negative controls (hypotheses shown to be needed):
