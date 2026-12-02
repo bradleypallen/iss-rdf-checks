@@ -48,6 +48,22 @@ Two prunings are used in the larger runs, both resting only on the fact that mem
 
 The walkthrough notebook shows each of these being computed on one example; `DEFINITIONS.md` lists, for every function, the definition its docstring quotes, and separately the three places where anything beyond a definition is used.
 
+## Numbering
+
+Results are numbered here as in the draft of late September 2026, which numbers each kind of item separately; the names of the scripts and of the logs in `results/` carry those numbers. The manuscript as now typeset (version of 14 November 2026) numbers definitions, remarks, conventions, lemmas, propositions, theorems and corollaries in one sequence. The two correspond as follows.
+
+| Here | In the manuscript |
+|---|---|
+| Definitions 1 to 15 | Definitions 1, 4, 6, 9, 12, 13, 14, 18, 21, 23, 24, 26, 28, 30, 31 |
+| Lemmas 1 to 7 | Lemmas 8, 16, 27, 33, 34, 36, 37 |
+| Propositions 1 and 2 | Propositions 17 and 38 |
+| Theorems 1 and 2 | Theorems 32 and 39 |
+| Corollaries 1 to 3 | Corollaries 40, 41, 42 |
+| Remarks 1 to 11 | Remarks 2, 3, 5, 7, 10, 11, 19, 22, 25, 29, 35 |
+| Conventions 1 and 2 | Conventions 15 and 20 |
+
+The manuscript's Corollary 43 (ontology-relative regimes) is not checked here.
+
 ## Layout
 
 ```
